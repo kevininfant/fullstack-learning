@@ -17,7 +17,7 @@ Next.js → Framework built on React → adds Server-Side Rendering (SSR), Stati
 
 -------------------------------------------------------------------------------------------------------
 
-3.Functional vs Class Components?
+3.Functional vs Class Components? --imp
 
 “Functional components are simple JavaScript functions that use Hooks to manage state and lifecycle,
  while class components are ES6 classes with built-in lifecycle methods and this.state. 
@@ -27,7 +27,7 @@ Next.js → Framework built on React → adds Server-Side Rendering (SSR), Stati
  --------------------------------------------------------------------------------------------------------
 
 
-4. What is the difference between state and props?
+4. What is the difference between state and props? --imp
 Props: Data passed from a parent to a child component. They are read-only and immutable.
 meaning a child component cannot change the props it receives.
 
@@ -62,9 +62,12 @@ function ChildComponent(props) {
 
 5. What is JSX?
 Answer:
-JSX (JavaScript XML) is a syntax extension that lets you write HTML-like code within your JavaScript files. 
-It is not plain JavaScript and must be converted to regular JavaScript by a tool like Babel.
-It’s more readable and compiles to React.createElement().
+"JSX stands for JavaScript XML. It is a syntax extension that allows us to write HTML-like code inside JavaScript.
+ Browsers cannot understand JSX directly, so we use a compiler like Babel to convert it into regular JavaScript.
+  JSX makes our code more readable and easier to maintain."
+
+Important: Classic JSX transform used to React.createElement() .
+ Modern JSX transform used to jsx() and jsxs() functions.
 
 example:
 
@@ -75,7 +78,7 @@ const greeting = <p>Hello, {name}!</p>;
 
 ----------------------
 
-6. Explain the Virtual DOM.
+6. Explain the Virtual DOM. --imp
 
 Answer: The Virtual DOM is a lightweight copy of the real DOM.When state or props change,
  React updates the Virtual DOM first, compares it with the previous version,
@@ -84,7 +87,7 @@ Answer: The Virtual DOM is a lightweight copy of the real DOM.When state or prop
  -----------------------------------
 
 
- 7.What are Keys in React?
+ 7.What are Keys in React? --imp
 
 Keys in react are unique identifiers for list items.
 They help React know which items changed, added, or removed when re-rendering.
@@ -96,7 +99,7 @@ const users = ["Kevin", "John", "Sophia"];
 ----------------------------------------------------------------------------------
 
 
-8.Controlled vs Uncontrolled components?
+8.Controlled vs Uncontrolled components? --imp
 
 Controlled components are inputs managed by React state, giving full control, validation, and predictable behavior.
 Uncontrolled components store values directly in the DOM and are simpler when you just need the value once, like on form submission.
@@ -151,7 +154,7 @@ function UncontrolledInput() {
 
 
 
- 9.What are React Hooks?
+ 9.What are React Hooks? --imp
 
 React Hooks are special functions that let you use state and lifecycle features in functional components.
 They were introduced in React 16.8, so developers don’t need class components anymore.
@@ -162,7 +165,7 @@ They also help reuse logic easily between components.
 
 
 
- 10.why were hooks introduced ?
+ 10.why were hooks introduced ? --imp
 
  Answer:
 
@@ -174,42 +177,51 @@ They also help reuse logic easily between components.
 
  ---------------------------------------
 
- 11.how many hooks in react and which is most usaables?
- 
-1.Built-in (Core) Hooks – about 15+ official hooks depending on the React version (e.g., useState, useEffect, useContext, 
-useRef, useReducer, useMemo, useCallback, useLayoutEffect, and newer ones like useTransition, useDeferredValue in React 18).
+11. How many Hooks are there in React, and which Hooks are most commonly used?
 
-Custom Hooks – user-defined hooks (functions starting with use) to reuse logic, e.g., useFetch, useLocalStorage.
+React Hooks are special functions that let you use state and lifecycle features in functional components.
+They were introduced in React 16.8, so developers don’t need class components anymore.
+They also help reuse logic easily between components.
 
-🔹 Most used hooks in real projects:
-
-useState → to manage component state
-
-useEffect → to handle side effects (API calls, timers, subscriptions)
-
-useContext → for global state (like theme, auth)
-
-useRef → to work with DOM elements or store mutable values
-
-useMemo / useCallback → for performance optimization
-
-✅ In practice:
-
-Almost every component uses useState and useEffect.
-
-For scaling apps, useContext and useReducer are very common.
+There are two main types of Hooks:
+- Built-in Hooks: Hooks provided by React, such as useState, useEffect, useContext and useRef.
+ React 19.2 provides 18 built-in Hooks, along with a special use API.
+- Custom Hooks: User-defined Hooks used to reuse common logic across multiple components, such as useFetch and useLocalStorage.
+In my projects, I mainly use useState for state management, useEffect for API calls, useRef for DOM access,
+ useContext for shared data, and useMemo and useCallback for performance optimization.
+List of React Hooks
+Hook ----	Purpose
+useState -	State management
+useEffect -	Side effects
+useLayoutEffect -	DOM measurement,Before browser paint
+useContext - 	Shared data ,without prop drilling
+useRef -	DOM access and mutable values
+useReducer -	Complex state management
+useMemo	 - Cache calculated values
+useCallback -	Cache function references
+useTransition -	Non-urgent state updates
+useDeferredValue -	Defer UI updates
+useId -	Generate  unique IDs
+useImperativeHandle -	Customize exposed ref methods
+useDebugValue -	Debug custom Hooks
+useInsertionEffect --	CSS-in-JS style insertion
+useSyncExternalStore --	External store subscription
+useActionState --	Action state management
+useOptimistic --	Optimistic UI updates
+useEffectEvent --	Non-reactive logic inside Effects
+use (special API) --	Read promises or context
 
  ----------------------------------------
 
  11.what is useSates?
 
-useState is a React Hook that allows functional components to have state.
+useState is used to store and update state in a functional component. When the state changes, React re-renders the component.
 It returns an array with two values:
 1.The current state.
 
 2.A function to update that state.
 
-Whenever the state is updated, React re-renders the component to reflect the changes.
+Real-time usage: Form inputs, loading status, modal open/close and API response data.
 
 Example:
 import React, { useState } from "react";
@@ -229,16 +241,8 @@ function Counter() {
 
 12.what is useeffect?
 
-useEffect is a React Hook used to perform side effects in functional components.
-A side effect is any action that affects something outside the component, such as:
-
-Fetching data from an API
-
-Updating the DOM manually
-
-Setting up subscriptions or timers
-
-Logging values
+useEffect is used to handle side effects in functional components, such as API calls, timers,
+ subscriptions and event listeners.
 
 
 Example: Fetching Data
@@ -258,11 +262,45 @@ function DataFetcher() {
   return <div>{data ? <p>Data loaded!</p> : <p>Loading...</p>}</div>;
 }
 
+
+Dependency array:
+------------------
+
+Syntax	Execution
+-----------------------
+useEffect(fn)	After every committed render
+useEffect(fn, [])	On mount
+useEffect(fn, [id])	On mount and when id changes
+
+In development Strict Mode, React may run an extra setup and cleanup cycle.
+
+Real-time usage: Dashboard API calls, Socket.io connections and timers.
+-------------------------------------------------
+
+13.useLayoutEffect
+
+useLayoutEffect runs after the DOM is updated but before the browser paints the screen. 
+It is used to measure and adjust the layout before the user sees it.
+
+const boxRef = useRef(null);
+
+useLayoutEffect(() => {
+  console.log(boxRef.current.offsetHeight);
+}, []);
+
+return <div ref={boxRef}>Hello World</div>;
+
+Real-time usage: Tooltip positioning, DOM measurement and preventing UI flickering.
+
+
+
+
+
 -------------------------------------------------
 13. what is useContext ?
 
-useContext is a React Hook that allows you to access data from a context directly,
- without having to pass props manually through every level of the component tree (a problem called prop drilling).
+useContext is used to access shared data across multiple components without passing props manually at every level. 
+It helps avoid prop drilling.
 
 It is commonly used for global state management like authentication, themes, or user settings.
 
@@ -302,20 +340,9 @@ export default App;
 
 14.what is useRef ?
 
-useRef is a React Hook that gives you a way to persist values across renders without causing a re-render.
-It is mainly used for two things:
-
-Accessing/manipulating DOM elements directly
-
-Storing mutable values (like timers, counters, previous values) that don’t trigger re-renders when changed.
-
-Syntax:
-const ref = useRef(initialValue);
+useRef is used to access DOM elements and store mutable values without triggering a component re-render.
 
 
-ref.current → stores the mutable value or DOM element reference.
-
-The value in ref.current persists across renders, but updating it does not trigger a re-render.
 
 import React, { useRef } from "react";
 
@@ -336,46 +363,42 @@ function InputFocus() {
 
 export default InputFocus;
 
-
+Real-time usage: Input focus, timer IDs, previous values and DOM access.
 ---------------------------------------------------------------------------
 
 15.what is useMemo ?
 
-useMemo is a React Hook that memoizes (caches) the result of an expensive calculation so that it only recomputes when its dependencies change.
-
+useMemo is used to cache a calculated value. It recalculates the value when its dependencies change. 
 It helps in performance optimization by preventing unnecessary recalculations on every render.
 
 import React, { useState, useMemo } from "react";
 
-function ExpensiveCalculation() {
-  const [count, setCount] = useState(0);
-  const [input, setInput] = useState("");
+function App() {
+  const [count, setCount] = useState(1);
+  const [name, setName] = useState("Kevin");
 
-  // Expensive function (e.g., looping a million times)
-  const slowCalculation = (num) => {
-    console.log("Calculating...");
-    for (let i = 0; i < 1000000000; i++) {}
-    return num * 2;
-  };
-
-  // useMemo caches the result until 'count' changes
-  const doubled = useMemo(() => slowCalculation(count), [count]);
+  const result = useMemo(() => {
+    console.log("Calculation executed");
+    return count * 10;
+  }, [count]);
 
   return (
     <div>
-      <h3>Doubled Value: {doubled}</h3>
-      <button onClick={() => setCount(count + 1)}>Increment</button>
-      <input
-        type="text"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder="Type something"
-      />
+      <h2>Result: {result}</h2>
+      <h2>Name: {name}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase Count
+      </button>
+
+      <button onClick={() => setName("John")}>
+        Change Name
+      </button>
     </div>
   );
 }
 
-export default ExpensiveCalculation;
+export default App;
  
 
 
@@ -383,14 +406,8 @@ export default ExpensiveCalculation;
 ------------------------------------------------------------------
  16.what is use useReducer ?
 
- useReducer is a React Hook used for state management in functional components.
-It’s an alternative to useState, and is particularly useful when:
-
-1.The state is complex (multiple sub-values).
-
-2.The next state depends on the previous state.
-
-3.You want a more structured way to manage state updates (like Redux).
+useReducer is used to manage complex state logic. It works using a reducer function,
+ an action and a dispatch function.
 
 
 import React, { useReducer } from "react";
@@ -424,13 +441,15 @@ function Counter() {
 
 export default Counter;
 
+Real-time usage: Shopping cart, complex forms and multi-step workflows.
 
 
 ----------------------------------------------------------------------------------------------
 
 17.what is useCallback ?
 
-useCallback is a React Hook that memoizes a function, so it only re-creates that function when its dependencies change.
+useCallback is a React Hook that memoizes a function,
+ so it only re-creates that function when its dependencies change.
 
 It helps in performance optimization, especially when passing functions as props to child components — preventing unnecessary re-renders.
 
@@ -635,17 +654,15 @@ Class components use class syntax with this.state and lifecycle methods,
 
 Definition:
 
-Debounce is a technique to limit how often a function is executed.
+Debounce is a technique used to delay the execution of a function until the user stops performing an action for a specific period of time.
 
-In React, it’s often used for search inputs, so the function runs only after the user stops typing for a certain time.
+It helps to avoid unnecessary API calls and improve application performance.
 
 Use case:
 
 Search bars
 
 API calls while typing
-
-Resize or scroll events
 
 
 import React, { useState, useEffect } from "react";
@@ -684,7 +701,9 @@ export default DebouncedSearch;
 
 -------------------------------------------------------------------------------------
 
+What is React Fiber?
 
+React Fiber is the internal reconciliation architecture introduced in React 16. It breaks rendering work into small units and allows React to prioritize, pause and resume rendering work. It helps improve application performance and responsiveness.
 
 
 

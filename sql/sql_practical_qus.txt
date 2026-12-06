@@ -17,7 +17,7 @@ alter table teacher add column degree varchar(100);
 3. //alter column name //
 
 alter table teacher change department dept varchar(100);
-
+ 
 department-> old colums name
 
 dept ->new col\name

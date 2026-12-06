@@ -201,5 +201,6 @@ SELECT MIN(salary) FROM employees;
 SELECT MAX(salary) FROM employees;
 --------------------------------------------------------------------
 25.GROUP BY – Department-wise calculations
+---------------------------------------------------------------------
 
 
