@@ -451,7 +451,8 @@ Real-time usage: Shopping cart, complex forms and multi-step workflows.
 useCallback is a React Hook that memoizes a function,
  so it only re-creates that function when its dependencies change.
 
-It helps in performance optimization, especially when passing functions as props to child components — preventing unnecessary re-renders.
+It helps in performance optimization, especially when passing functions as props to child 
+components — preventing unnecessary re-renders.
 
 
 import React, { useState, useCallback } from "react";
@@ -525,7 +526,7 @@ export default Box;
 
 ------------------------------------------------------------------------------------------------------
 
-19. What is the Diffing Algorithm in React?
+19. What is the Diffing Algorithm in React? --imp
 
 The Diffing Algorithm is how React finds the differences between the old Virtual DOM and the new Virtual DOM.
 
@@ -539,7 +540,7 @@ This approach reduces unnecessary re-renders.
 
 
 --------------------------------------------------------------------------------------------------------------
-20.What is Reconciliation in React?
+20.What is Reconciliation in React? --imp
 
 Reconciliation is the overall process of updating the Real DOM.
 
@@ -559,33 +560,172 @@ It compares old and new Virtual DOM trees using the Diffing Algorithm,
 
  ----------------------------------------------------------------------------------------------------------------
 
- 22.What is Redux?
+ 22.What is Redux? --imp
 
- Redux is a state management library for JavaScript applications, commonly used with React.
+Redux is a state management library used to manage application state in a centralized store. It allows multiple components to access and update shared data without prop drilling. Redux follows a unidirectional data flow, which makes state management predictable and easier to debug.
+Main concepts of Redux
+Concept	Explanation
+-------------------------------------
+Store	Stores the application state.
+Action	Describes what needs to happen.
+Dispatch	Sends an action to the store.
+Reducer	Updates the state based on the action.
+Selector	Reads data from the store.
+Middleware	Handles additional logic, such as asynchronous API calls.
 
-1.It provides a single source of truth (store) for application state.
 
-2.State updates are predictable because they happen through actions and reducers.
+
+--------------------------------------------------------------------------------
+22.API Call Methode in Redux --imp
+
+"In Redux Toolkit, createAsyncThunk automatically generates pending,
+ fulfilled and rejected actions. We don't need to create these actions manually.
+  We dispatch the thunk from the component and handle the generated actions using extraReducers."
+
+Thanglish: Normal Redux-la action create pannuvom.
+ But createAsyncThunk use pannumbothu pending,
+  fulfilled and rejected actions automatically create aagum.
+   Namma extraReducers-la antha actions-a handle panni state update pannina pothum.
+
+
+// ==========================================
+// 1. userSlice.js
+// ==========================================
+
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+
+// Async Action - API Call
+export const fetchUsers = createAsyncThunk(
+  "users/fetchUsers",
+  async () => {
+    const res = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+
+    if (!res.ok) throw new Error("API failed");
+
+    return res.json();
+  }
+);
+
+// Create Slice
+const userSlice = createSlice({
+  name: "users",
+
+  initialState: {
+    data: [],
+    loading: false,
+    error: null
+  },
+
+  reducers: {},
+
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUsers.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchUsers.fulfilled, (state, action) => {
+        state.loading = false;
+        state.data = action.payload;
+      })
+      .addCase(fetchUsers.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+  }
+});
+
+export default userSlice.reducer;
+
+
+// ==========================================
+// 2. store.js
+// ==========================================
+
+import { configureStore } from "@reduxjs/toolkit";
+import userReducer from "./userSlice";
+
+export const store = configureStore({
+  reducer: {
+    users: userReducer
+  }
+});
+
+
+// ==========================================
+// 3. App.js
+// ==========================================
+
+import { Provider } from "react-redux";
+import { store } from "./store";
+import Users from "./Users";
+
+function App() {
+  return (
+    <Provider store={store}>
+      <Users />
+    </Provider>
+  );
+}
+
+export default App;
+
+
+// ==========================================
+// 4. Users.js - Component
+// ==========================================
+
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { fetchUsers } from "./userSlice";
+
+function Users() {
+  const dispatch = useDispatch();
+
+  const { data, loading, error } = useSelector(
+    state => state.users
+  );
+
+  useEffect(() => {
+    dispatch(fetchUsers());
+  }, [dispatch]);
+
+  if (loading) return <p>Loading...</p>;
+
+  if (error) return <p>{error}</p>;
+
+  return (
+    <div>
+      {data.map(user => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  );
+}
+
+export default Users;
 
 
 ----------------------------------------------------------------------------------------------
 
-23.What are the main components of Redux?
+23.What are the main components of Redux? --imp
 
-1.Store → Holds the state of the application.
+Dispatch → A method used to send an action to the store.
 
-2.Action → A plain object describing “what happened” (must have a type).
+Action → A plain JavaScript object describing what happened. It must have a type property.
 
-3.Reducer → A pure function that decides how state changes based on the action.
+Reducer → A pure function that returns the updated state based on the current state and action.
 
-4.Dispatch → A method used to send actions to the store.
+Store → Holds and manages the application state.
 
-5.Selector → A function to extract data from the store.
+Selector → A function used to extract data from the store.
 
 
 ---------------------------------------------------------------------------------------------------------
 
-24.How does data flow in Redux?
+24.How does data flow in Redux? --imp
 
 The data flow in Redux is unidirectional:
 
@@ -600,7 +740,7 @@ The data flow in Redux is unidirectional:
 
 --------------------------------------------------------------------------------------------------
 
-25.Difference between useMemo and useCallback?
+25.Difference between useMemo and useCallback? --imp
 
 1.useMemo → Caches the result of a computation.
 
@@ -620,31 +760,125 @@ Both prevent unnecessary recalculations/re-renders.
 
 -------------------------------------------------------------------------------------------------------
 
-27.How do you optimize performance in React?
+27.How do you optimize performance in React? --imp
 
-React performance can be optimized by avoiding unnecessary re-renders using React.memo, useMemo, and useCallback,
+React performance can be optimized by avoiding unnecessary re-renders using React.memo, useMemo, 
+and useCallback,
 implementing code-splitting with React.lazy, using virtualization for large lists, 
 and applying throttling/debouncing for frequent events
 
 ----------------------------------------------------------------------------------------------------------
 
-28. How do you call an API in React?
+28. How do you call an API in React? --imp
 
-Using fetch or axios inside useEffect hook, and updating state with the result.
+In React, we can call an API using fetch or axios inside the useEffect Hook.
+ Once we receive the API response, we update the state using useState.
+ React re-renders the component and displays the updated data on the UI.
+
+ import { useState, useEffect } from "react";
+
+function App() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then(res => res.json())
+      .then(data => setUsers(data))
+      .catch(err => console.log(err));
+  }, []);
+
+  return (
+    <div>
+      {users.map(user => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  );
+}
+
+export default App;
+
+
+expm2
+
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+function App() {
+  const [users, setUsers] = useState([]);
+
+  const getUsers = async () => {
+    try {
+      const res = await axios.get(
+        "https://jsonplaceholder.typicode.com/users"
+      );
+
+      setUsers(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    getUsers();
+  }, []);
+
+  return (
+    <div>
+      {users.map(user => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </div>
+  );
+}
+
+export default App;
 
 
 ---------------------------------------------------------------------------------------
 
 29.What is React Router?
 
-React Router is a library for navigation in React apps. It lets us define routes (<Route>) and handle navigation without refreshing the page.
+React Router is a library for navigation in React apps. It lets us define routes (<Route>) and 
+handle navigation without refreshing the page.
 
 ------------------------------------------------------------------------------------------------
-30.What is the difference between Functional and Class Components in React?
+30.what is the React.memo ?
+React.memo is a higher-order component (HOC) used to optimize React application performance.
+ It prevents unnecessary component re-rendering when its props have not changed.
 
-Class components use class syntax with this.state and lifecycle methods,
- while functional components are simpler functions that use hooks (useState, useEffect) for state and side effects.
- Today, functional components are preferred in React because they are cleaner and fully support hooks.
+By default, when a parent component re-renders, its child components also re-render.
+ Using React.memo, we can skip unnecessary child component re-renders.
+
+ import React, { useState, memo } from "react";
+
+// Child Component
+const Child = memo(({ name }) => {
+  console.log("Child rendered");
+
+  return <h2>{name}</h2>;
+});
+
+// Parent Component
+function App() {
+  const [count, setCount] = useState(0);
+
+  console.log("Parent rendered");
+
+  return (
+    <div>
+      <h1>{count}</h1>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+
+      <Child name="Kevin" />
+    </div>
+  );
+}
+
+export default App;
 
 
  ------------------------------------------------------------------------------------------------
@@ -652,11 +886,8 @@ Class components use class syntax with this.state and lifecycle methods,
 
  31.What is Debounce?
 
-Definition:
-
-Debounce is a technique used to delay the execution of a function until the user stops performing an action for a specific period of time.
-
-It helps to avoid unnecessary API calls and improve application performance.
+Debounce is a technique that waits until the user stops an action before calling a function. 
+It helps reduce unnecessary function calls and improves performance.
 
 Use case:
 
@@ -703,9 +934,11 @@ export default DebouncedSearch;
 
 What is React Fiber?
 
-React Fiber is the internal reconciliation architecture introduced in React 16. It breaks rendering work into small units and allows React to prioritize, pause and resume rendering work. It helps improve application performance and responsiveness.
+React Fiber is the internal reconciliation architecture introduced in React 16.
+ It breaks rendering work into small units and allows React to prioritize,
+  pause and resume rendering work. It helps improve application performance and responsiveness.
 
-
+Easy to remember: React Fiber → Split tasks → Set priority → Pause and resume → Better performance.
 
 
  practical
@@ -1207,12 +1440,272 @@ why using StrictMode?
   
 What is PropTypes in React?
 
-PropTypes is a type-checking mechanism used in React to validate the data types of props passed to a component. It helps developers identify incorrect prop values during development.
+PropTypes is a type-checking mechanism used in React to validate the data types of props passed to a component.
+ It helps developers identify incorrect prop values during development.
+
+ import React from "react";
+import PropTypes from "prop-types";
+
+function User({ name, age }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>{age}</p>
+    </div>
+  );
+}
+
+// Validate props
+User.propTypes = {
+  name: PropTypes.string.isRequired,
+  age: PropTypes.number.isRequired
+};
+
+export default function App() {
+  return <User name="Kevin" age={28} />;
+}
 
 ------------------------------------------------------------------------------------
 
 
 
+
+SECTION A: PROJECT EXPERIENCE
+========================================
+
+1. Have you personally developed React components?
+
+English:
+Yes, I have independently developed React components
+and integrated existing reusable components.
+I have worked on forms, tables, dashboards and
+API integration in my current Auto Mall project.
+
+Thanglish:
+Naan independently React components develop
+pannirukken. Existing reusable components-um
+integrate pannirukken.
+
+
+2. Have you independently used React Hooks?
+
+English:
+Yes, I use useState to manage component state
+and useEffect for API calls and side effects.
+
+Thanglish:
+Component data and form data manage panna
+useState use pannuvom.
+API call panna useEffect use pannuvom.
+
+
+3. Have you developed REST APIs using Node.js?
+
+English:
+Yes, I have independently developed REST APIs
+using Node.js and Express.js.
+I have worked on CRUD, authentication,
+authorization, database integration and validation.
+
+Thanglish:
+Node.js and Express.js use panni independently
+backend APIs develop pannirukken.
+
+
+4. Have you independently implemented CRUD?
+
+English:
+Yes, I have implemented CRUD operations in React.
+I use POST to create, GET to retrieve,
+PUT or PATCH to update and DELETE to remove data.
+
+Thanglish:
+Add, update, delete and get operations-ku
+REST APIs use panni UI update pannuvom.
+
+
+5. Can you develop a full-stack application?
+
+English:
+Yes, I am comfortable developing a full-stack
+application from scratch using React, Node.js,
+Express.js, MySQL and MongoDB.
+
+Thanglish:
+Scratch-la irunthu frontend, backend and
+database integration develop panna
+comfortable-ah irukken.
+
+
+SECTION B: REACT.JS
+========================================
+
+1. What is the difference between Props and State?
+
+English:
+Props are used to pass data from parent to child.
+State is used to manage data within a component.
+Props are read-only, but state can be updated.
+
+Thanglish:
+Parent to child data pass panna props.
+Component-oda own data manage panna state.
+
+
+2. Which React Hooks have you used?
+
+useState - Manage component state.
+useEffect - API calls and side effects.
+useContext - Access context data.
+useRef - Access DOM and store mutable values.
+useMemo - Memoize calculated values.
+useCallback - Memoize function references.
+useReducer - Manage complex state.
+useLayoutEffect - Run before browser paint.
+
+Thanglish:
+State management, API calls, DOM access and
+performance optimization-ku Hooks use pannuvom.
+
+
+3. How do you fetch data from an API?
+
+English:
+I use fetch or Axios inside useEffect.
+I store the API response using useState
+and display the data using the map method.
+
+Thanglish:
+useEffect-la API call panni response data-va
+useState-la store panni map use panni
+UI-la display pannuvom.
+
+Flow:
+useEffect -> API Call -> Response ->
+setState -> Re-render -> UI Update.
+
+
+4. Functional vs Class Components?
+
+English:
+Functional components are JavaScript functions
+that return JSX and use Hooks.
+Class components are JavaScript classes
+that use state and lifecycle methods.
+
+Thanglish:
+Functional component-la Hooks use pannuvom.
+Class component-la lifecycle methods use pannuvom.
+
+
+5. How do you display 100 records in React?
+
+English:
+I use the map method to display records
+and provide a unique key for each record.
+For large lists, I use pagination or virtualization.
+
+Thanglish:
+Map use panni records display pannuvom.
+Ovvoru record-kum unique key kuduppom.
+Large data-ku pagination use pannalam.
+
+
+6. How do you implement CRUD in React?
+
+English:
+I collect user input, call the required REST API
+and update the UI based on the response.
+
+POST   - Create
+GET    - Read
+PUT    - Replace
+PATCH  - Partial Update
+DELETE - Delete
+
+Thanglish:
+Form data collect panni required API call
+pannuvom. Response success aanathum
+state and UI update pannuvom.
+
+
+SECTION C: NODE.JS
+========================================
+
+7. What is Node.js?
+
+English:
+Node.js is a JavaScript runtime environment
+that allows us to run JavaScript outside
+the browser. It is used to develop backend
+applications and REST APIs.
+
+Thanglish:
+Browser illaama server-side-la JavaScript
+run panna Node.js use pannuvom.
+
+Features:
+Asynchronous
+Non-blocking I/O
+Event-driven
+Scalable
+
+
+8. What are REST APIs and HTTP methods?
+
+English:
+REST APIs are used for communication
+between frontend and backend through HTTP.
+
+GET    - Retrieve data
+POST   - Create data
+PUT    - Replace data
+PATCH  - Partially update data
+DELETE - Remove data
+
+Thanglish:
+Frontend and backend communicate panna
+REST APIs use pannuvom.
+
+
+9. What is middleware in Express.js?
+
+English:
+Middleware is a function that executes
+between the request and response.
+It is used for authentication, validation,
+logging and error handling.
+
+Thanglish:
+Request controller-ku pogurathukku munnadi
+authentication and validation check panna
+middleware use pannuvom.
+
+Flow:
+Request -> Middleware -> next() ->
+Controller -> Response.
+
+
+10. How does Node.js handle multiple requests?
+
+English:
+Node.js uses an event loop and asynchronous,
+non-blocking I/O to handle multiple requests.
+It does not wait for asynchronous operations
+to complete before processing other requests.
+
+Thanglish:
+Oru request database response-ku wait
+pannumbothu Node.js block aagaathu.
+Next request-ah handle pannum.
+Response ready aanathum remaining code
+execute pannum.
+
+Important:
+Node.js executes JavaScript on a single
+main thread by default. It uses the event
+loop, OS and libuv to support asynchronous
+operations.
 
 
 
