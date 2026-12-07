@@ -373,3 +373,13 @@ Thanglish:
 
 
 ------------------------------------------------------------
+What happens if 1,000 users hit the same API at the same time?
+Node.js handles multiple requests using its event-driven, non-blocking architecture. The Event Loop manages incoming requests, and asynchronous I/O operations allow other requests to continue without waiting for one operation to finish.
+
+Thanglish:
+1,000 users same time API hit pannanga na, Node.js ovvoru request-um wait panni handle pannaathu. Async operations use panni requests handle pannum. Database response varathukku wait pannumbothu, other requests process aagum.
+
+--------------------------------------------------
+What happens if the Node.js server crashes?
+We should handle errors properly, log errors, and use a process manager like PM2 or a container orchestration platform to restart failed application instances.
+------------------------------------------

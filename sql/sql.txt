@@ -203,4 +203,297 @@ SELECT MAX(salary) FROM employees;
 25.GROUP BY – Department-wise calculations
 ---------------------------------------------------------------------
 
+What is the difference between DELETE, TRUNCATE and DROP?
 
+Command	 - Explanation
+DELETE	Deletes selected rows using WHERE
+TRUNCATE	Deletes all rows from a table
+DROP	Deletes the entire table structure and data
+
+---------------------------------------------------------------
+What is the difference between WHERE and HAVING?
+
+WHERE filters individual rows before grouping.
+
+HAVING filters grouped results after GROUP BY.
+
+SELECT department_id, COUNT(*)
+FROM employees
+WHERE salary > 20000
+GROUP BY department_id
+HAVING COUNT(*) > 5;
+
+----------------------------------------------------------
+What is the difference between CHAR and VARCHAR?
+
+CHAR: Fixed-length string.
+
+VARCHAR: Variable-length string.
+----------------------------------------------------------
+What is JOIN?
+
+JOIN is used to retrieve related data from multiple tables.
+JOIN	Meaning
+INNER JOIN	Matching records from both tables
+LEFT JOIN	All left table records and matching right records
+RIGHT JOIN	All right table records and matching left records
+CROSS JOIN	Every possible combination
+SELF JOIN	Joins a table with itself
+
+
+-------------------------------------------------------------------
+What are ACID properties?
+Atomicity – All operations succeed or none.
+
+Consistency – Data remains valid.
+
+Isolation – Concurrent transactions don't interfere improperly.
+
+Durability – Committed data remains saved.
+
+--------------------------------------------
+What is the difference between UNION and UNION ALL?
+
+UNION removes duplicate rows.
+
+UNION ALL keeps duplicate rows.
+------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MySQL – 10 Important SQL Queries with Answers
+Let's assume we have these two tables.
+
+1. Employee table
+emp_id	emp_name	salary	dept_id
+1	Arun	30000	10
+2	Kevin	50000	20
+3	Ravi	40000	10
+4	John	60000	20
+5	David	25000	30
+6	Arun	35000	10
+
+2. Department table
+dept_id	dept_name
+10	IT
+20	HR
+30	Finance
+40	Sales
+
+
+1. Find the second-highest salary
+SQL Query:
+SELECT MAX(salary) AS second_highest_salary
+FROM Employee
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employee
+);
+
+
+Explanation:
+1. Inner query finds the highest salary.
+2. Outer query filters salaries below the highest salary.
+3. MAX() returns the highest value among the remaining salaries.
+Thanglish: First inner query maximum salary find pannum. Example 60,000. Next outer query 60,000 vida kammiya irukkura salary-la maximum value edukkum. Adhu second-highest salary.
+Expected result: 50,000
+2. Find the highest salary in each department
+SQL Query:
+SELECT
+    dept_id,
+    MAX(salary) AS highest_salary
+FROM Employee
+GROUP BY dept_id;
+
+
+Explanation:
+- GROUP BY separates employees department-wise.
+- MAX() finds the highest salary in each department.
+Thanglish: First department-wise employees group pannum. Apram ovvoru department-layum highest salary find pannum.
+
+Expected result:
+dept_id	highest_salary
+10	40000
+20	60000
+30	25000
+
+3. Find duplicate employee names
+SQL Query:
+SELECT
+    emp_name,
+    COUNT(*) AS total
+FROM Employee
+GROUP BY emp_name
+HAVING COUNT(*) > 1;
+
+
+Explanation:
+- GROUP BY groups employees with the same name.
+- COUNT(*) counts how many times each name appears.
+- HAVING filters names appearing more than once.
+Thanglish: Same name ethana records-la irukku nu count pannum. Count 1 vida adhigama irundha duplicate-nu display pannum.
+
+Expected result:
+emp_name	total
+Arun	2
+
+4. Find employees whose salary is greater than the average salary
+SQL Query:
+SELECT *
+FROM Employee
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employee
+);
+
+
+Explanation:
+- AVG() calculates the average salary.
+- The outer query returns employees earning more than that average.
+Thanglish: First subquery total employees-oda average salary calculate pannum. Next andha average salary vida adhigama earn panra employees mattum fetch pannum.
+Expected result: Kevin, John
+5. Display employee name with department name using JOIN
+SQL Query:
+SELECT
+    e.emp_name,
+    d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
+
+
+Explanation:
+- Employee and Department are two tables.
+- INNER JOIN connects matching department IDs.
+- e and d are table aliases.
+Thanglish: Employee table-la irukkura dept_id and Department table-la irukkura dept_id match aana employee name and department name display aagum.
+
+Expected result:
+emp_name	dept_name
+Arun	IT
+Kevin	HR
+Ravi	IT
+John	HR
+David	Finance
+Arun	IT
+
+6. Find departments having more than 5 employees
+SQL Query:
+SELECT
+    dept_id,
+    COUNT(*) AS total_employees
+FROM Employee
+GROUP BY dept_id
+HAVING COUNT(*) > 5;
+
+
+Explanation:
+- GROUP BY groups employees by department.
+- COUNT(*) counts employees in each department.
+- HAVING filters departments with more than five employees.
+Thanglish: Department-wise employees count pannum. 5 vida adhigama employees irukkura department mattum display pannum.
+
+Important interview point:
+- WHERE filters rows before GROUP BY.
+- HAVING filters groups after GROUP BY.
+7. Find employees who don't belong to any department
+SQL Query:
+SELECT *
+FROM Employee
+WHERE dept_id IS NULL;
+
+
+Explanation: IS NULL checks whether the department ID is missing.
+
+Thanglish: Employee-ku department assign pannala na dept_id NULL-ah irukkum. Andha employees fetch pannuvom.
+
+Alternative using LEFT JOIN:
+SELECT e.*
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL;
+
+
+This second query also finds employees whose department ID does not match any department record.
+8. Find the top 3 highest-paid employees
+SQL Query:
+SELECT *
+FROM Employee
+ORDER BY salary DESC
+LIMIT 3;
+
+
+Explanation:
+- ORDER BY sorts salary.
+- DESC means highest to lowest.
+- LIMIT 3 returns only three rows.
+Thanglish: Salary descending order-la sort pannum. Highest salary first varum. LIMIT 3 first three employees mattum display pannum.
+9. Update salary by 10% for a particular department
+SQL Query:
+UPDATE Employee
+SET salary = salary * 1.10
+WHERE dept_id = 10;
+
+
+Explanation:
+- salary * 1.10 increases salary by 10%.
+- WHERE restricts the update to department 10 employees.
+Thanglish: IT department employees-ku mattum 10% salary increase pannum. WHERE condition nala remaining department salary change aagadhu.
+
+Interview tip: Always verify the WHERE condition before running UPDATE.
+10. Delete duplicate records while keeping one record
+Assume duplicates are identified by the same emp_name, and we want to keep the record with the smallest emp_id.
+
+SQL Query:
+DELETE e1
+FROM Employee e1
+INNER JOIN Employee e2
+ON e1.emp_name = e2.emp_name
+AND e1.emp_id > e2.emp_id;
+
+
+Explanation:
+1. We join the Employee table with itself.
+2. We compare employee names.
+3. If the names match, we delete the record with the larger emp_id.
+4. The record with the smallest emp_id remains.
+Thanglish: Same employee name irukkura records compare pannum. Example Arun ID 1 and Arun ID 6. ID 6 delete aagum. ID 1 mattum remain aagum.
+
+Important
+ Before deleting real records, check which rows will be deleted:
+SELECT e1.*
+FROM Employee e1
+INNER JOIN Employee e2
+ON e1.emp_name = e2.emp_name
+AND e1.emp_id > e2.emp_id;
+
+
+Use a backup or transaction before executing a destructive DELETE. Also, in real projects, define duplicates using the correct business columns, not just employee name.
+
+Last-minute SQL interview revision
+SQL concept	Remember
+MAX()	Highest value
+MIN()	Lowest value
+AVG()	Average
+COUNT()	Count records
+SUM()	Total
+GROUP BY	Group similar records
+HAVING	Filter grouped records
+WHERE	Filter individual rows
+ORDER BY	Sort records
+LIMIT	Restrict number of rows
+JOIN	Combine tables
+DISTINCT	Remove duplicate results
