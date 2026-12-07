@@ -8,7 +8,7 @@ Primitive types: String, Number, Boolean, Undefined, Null, Symbol, BigInt
 
 Non-primitive types: Object, Array, Function
 
------------------------------------
+----------------------------------- 
 
 2.Difference between var, let, and const?
 
@@ -233,26 +233,32 @@ It helps to reduce unnecessary function calls, like when typing in a search box 
 
 Example
 // Debounce function
-function debounce(fn, delay) {
-  let timer;
-  return function(...args) {
-    clearTimeout(timer); // reset timer
-    timer = setTimeout(() => fn.apply(this, args), delay);
-  };
+function debounce(callback, delay) {
+    let timer;
+
+    return function (value) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            callback(value);
+        }, delay);
+    };
 }
 
-// Test case: search input
-function fetchData(query) {
-  console.log("Fetching data for:", query);
+// Search API
+function searchAPI(value) {
+    console.log("API Called:", value);
 }
 
-const debouncedFetch = debounce(fetchData, 1000);
+// Create debounce
+const handleSearch = debounce(searchAPI, 1000);
 
-// Simulating user typing
-debouncedFetch("I");
-debouncedFetch("In");
-debouncedFetch("Inf");
-debouncedFetch("Info");
+// User typing
+handleSearch("R");
+handleSearch("Re");
+handleSearch("Rea");
+handleSearch("Reac");
+handleSearch("React");
 
 Output
 
@@ -267,28 +273,34 @@ Use case: Scroll event, window resize, drag events.
 
 Example
 // Throttle function
-function throttle(fn, limit) {
-  let lastCall = 0;
-  return function(...args) {
-    const now = Date.now();
-    if (now - lastCall >= limit) {
-      lastCall = now;
-      fn.apply(this, args);
-    }
-  };
+function throttle(callback, delay) {
+    let lastCall = 0;
+
+    return function () {
+        const now = Date.now();
+
+        if (now - lastCall >= delay) {
+            lastCall = now;
+            callback();
+        }
+    };
 }
 
-// Test case: scroll
+// Scroll function
 function logScroll() {
-  console.log("Scroll event fired at:", Date.now());
+    console.log("Scroll event:", Date.now());
 }
 
-const throttledScroll = throttle(logScroll, 2000);
+// Create throttle
+const handleScroll = throttle(logScroll, 2000);
 
-// Simulating multiple scroll calls
-throttledScroll(); // Executes immediately
-setTimeout(throttledScroll, 500);  // Ignored
-setTimeout(throttledScroll, 2500); // Executes (after 2s)
+// Simulating scroll events
+handleScroll();
+
+setTimeout(handleScroll, 500);
+setTimeout(handleScroll, 1000);
+setTimeout(handleScroll, 2500);
+setTimeout(handleScroll, 4000);
 
 Output
 
@@ -300,7 +312,7 @@ Output
 
 debounce : the functions run only ,after the users stoping doing somthing for a short time
 
-throttle the function run regulery but not too aften even thge user keep ding action 
+throttle the function run regulery but not too aften even the user keep doing action 
 
 
 

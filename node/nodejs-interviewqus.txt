@@ -1,6 +1,6 @@
 1.What is Node.js? Why do we use it?
 
-Node.js allows us to run JavaScript on the server side. We use Node.js to build backend applications, create APIs, connect databases, and handle multiple user requests. It is fast and useful for real-time applications.
+Node.js is a JavaScript runtime environment that allows us to run JavaScript code outside the browser, mainly on the server side. We use Node.js to create APIs, connect databases, and handle multiple user requests. It is fast and useful for building real-time applications
 
 Remember: JavaScript + Backend = Node.js.
 ----------------------------------------------------------------------------------------------------
@@ -31,7 +31,7 @@ Simple example: When a user logs in, middleware checks whether the user is authe
 
 5. What is Buffer in Node.js?
 
-A Buffer is used to temporarily store binary data in memory while working with files, images, videos, or network data. It helps Node.js handle data that is not in text format.
+Buffer in Node.js is used to handle binary data in memory. It is commonly used when working with files, images, videos and network data. For example, when a user uploads an image, Node.js can receive and process the image data using Buffer.
 
 Simple example: When we read an image file in Node.js, Buffer stores its data temporarily in memory.
 
@@ -42,6 +42,20 @@ Simple example: When we read an image file in Node.js, Buffer stores its data te
 👉 app.use() → applies middleware for all routes.
 👉 app.get() → handles only GET requests for a specific route.
 
+// Middleware
+app.use((req, res, next) => {
+    console.log("Checking request...");
+    next();
+});
+
+// GET API
+app.get("/employees", (req, res) => {
+    res.send("Employee details");
+});
+
+
+app.use() = Middleware.
+app.get() = GET API.
 
 =---------------------------------------------------------------------------------------
 
@@ -72,6 +86,16 @@ Simple real-time example
 3. Server generates a JWT token and sends it to the client.
 4. Client sends the token when accessing protected APIs.
 5. Server verifies the token and allows access.
+
+const jwt = require("jsonwebtoken");
+
+const token = jwt.sign(
+    { id: 101, role: "admin" },
+    "mySecretKey",
+    { expiresIn: "1h" }
+);
+
+console.log(token);
 
 ---------------------------------------------------------------------------------
 10.Session-based vs Token-based Auth?
@@ -178,6 +202,46 @@ Express.js is a lightweight web framework for Node.js. It helps us create APIs, 
 
 req.params gets values from the URL path, req.query gets values from the URL query string, and req.body gets data sent in the request body.
 
+req.params – URL Path
+----------------------
+app.get("/employees/:id", (req, res) => {
+    const employeeId = req.params.id;
+
+    res.send(`Employee ID: ${employeeId}`);
+});
+
+req.query – URL Query String
+----------------------------
+app.get("/employees", (req, res) => {
+    const name = req.query.name;
+    const page = req.query.page;
+
+    res.json({
+        name: name,
+        page: page
+    });
+});
+
+
+
+req.body – Request Body
+------------------------
+app.use(express.json());
+
+app.post("/employees", (req, res) => {
+    const name = req.body.name;
+    const email = req.body.email;
+
+    res.json({
+        message: "Employee created",
+        name: name,
+        email: email
+    });
+});
+
+
+
+
 --------------------------------------------------------------------------------
 21.How do you encrypt passwords using bcrypt?
 Bcrypt is a library used to securely hash user passwords before storing them in the database. It helps protect passwords even if the database is exposed.
@@ -252,3 +316,60 @@ app.use(limiter);
 
 ----------------------------------------------------------------------------------
  
+ Is Node.js single-threaded or multi-threaded?  --imp
+
+ Node.js uses a single main JavaScript thread to execute code. It uses the event loop and background workers to handle asynchronous operations efficiently.
+
+Thanglish:
+
+Node.js-la main JavaScript code single thread-la execute aagum. Aana file operations, certain background tasks madhiri work-ku background threads use pannum. Event loop requests-ah efficiently handle pannum.
+
+
+--------------------------------------------------------------------
+What is the V8 engine? -imp
+
+V8 is a JavaScript engine developed by Google. It converts JavaScript code into machine code and executes it. Node.js uses the V8 engine to run JavaScript.
+
+Thanglish:
+
+V8 engine na JavaScript code-ah machine code-ah convert panni execute pannum. Node.js JavaScript run panna V8 engine use pannuthu.
+
+----------------------------------------------------------------------------
+
+What is npm?
+
+NPM stands for Node Package Manager. It is used to install, manage, and maintain packages in a Node.js application.
+
+Thanglish:
+
+NPM na Node Package Manager. Namma project-ku thevaiyana packages and libraries install panna use pannuvom.
+
+--------------------------------------------------------------------
+What is Connection Pooling?
+
+Connection pooling means maintaining a group of reusable database connections. Instead of creating a new database connection for every request, the application reuses available connections.
+
+Thanglish:
+
+Every API request-kum pudhusa database connection create panna thevai illa. Already create pannirukkura connections-ah pool-la maintain pannuvom. Available connection-ah reuse pannuvom. Idhu performance improve panna help pannum.
+
+----------------------------------------------------------
+What is SQL Injection?
+
+SQL Injection is a security attack where an attacker inserts malicious SQL queries through user input. We can prevent it by using parameterized queries and input validation.
+
+Thanglish:
+
+User input-la malicious SQL query send panni database-ah attack panna try pannuvanga. Idha prevent panna parameterized queries and input validation use pannuvom.
+
+--------------------------------------------------------------
+What is the difference between process.nextTick() and setImmediate()?
+
+process.nextTick() schedules a callback to run after the current operation, before the event loop continues. setImmediate() schedules a callback for the check phase of the event loop.
+
+Thanglish:
+- process.nextTick() – Current operation mudinja udane, event loop next phase-ku pogurathukku munnadi execute aagum.
+- setImmediate() – Event loop-oda check phase-la execute aagum.
+
+
+------------------------------------------------------------
