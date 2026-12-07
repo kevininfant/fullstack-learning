@@ -1,0 +1,170 @@
+1. What is Next.js?
+
+Next.js is a React framework used to build fast, SEO-friendly web applications. It provides features like server-side rendering, static site generation,
+ file-based routing, API routes, and image optimization.
+------------------------------------------------------
+2.What is the difference between React and Next.js?
+React is a JavaScript library used to build user interfaces,
+ mainly for single-page applications. It commonly uses client-side rendering, and we use React Router for navigation.
+  SEO needs additional configuration, and React does not provide built-in backend API routes.
+
+Next.js is a React framework that provides additional features like server-side rendering
+ and client-side rendering. It has built-in file-based routing,
+  better SEO support, and API Route Handlers to create backend APIs.
+
+  -----------------------------------------------------------------
+  3.What are the main features of Next.js?
+
+  The main features of Next.js are:
+1. Server-side rendering (SSR).
+2. Static site generation (SSG).
+3. File-based routing.
+4. API routes / Route Handlers.
+5. Image optimization.
+6. SEO optimization.
+7. Server Components.
+8. Dynamic routing.
+
+-------------------------------------------------------------------------
+4.What is SSR (Server-Side Rendering)?
+Interview Answer:
+
+SSR means rendering the page on the server for each request and sending the generated HTML to the browser.
+
+Thanglish:
+
+User browser-la page open pannumbothu, server first HTML content generate panni browser-ku send pannum.
+
+Example:
+
+User product page open pannuranga.
+1. User sends request.
+2. Server fetches product details.
+3. Server generates HTML.
+4. Browser displays the page.
+
+-----------------------------------------------
+5.What is SSG (Static Site Generation)?
+Interview Answer:
+
+SSG means generating HTML pages during the build time instead of generating them for every request.
+
+Thanglish:
+
+Application build pannumbothe HTML page ready-ah generate panniduvom. User request pannumbothu already generated page serve pannuvom.
+
+Example: Blog pages, documentation websites.
+
+--------------------------------------------------------------------------
+6.Difference between SSR and SSG?
+SSR (Server-Side Rendering) means the webpage is generated on the
+ server for every user request. Whenever a user opens or refreshes 
+ the page, the server fetches the latest data and generates the HTML
+  page. It is useful for dynamic data,
+ such as user profiles, dashboards, and live information.
+
+SSG (Static Site Generation) means the webpage is generated during
+ build time. The HTML page is created once during the build process
+  and served to users as a static page. It is faster and useful for
+   blogs, documentation, and websites where data does not change 
+   frequently.
+
+   SSR = Request time rendering. SSG = Build time rendering.
+
+   -----------------------------------------------------------------------------------
+   7.What is file-based routing?
+   Next.js uses a file-based routing system. We create folders and 
+   files inside the app directory, and Next.js automatically 
+   creates routes based on them.
+
+app/
+ ├── page.tsx
+ ├── about/
+ │    └── page.tsx
+ ├── contact/
+ │    └── page.tsx
+ └── products/
+      └── page.tsx
+
+      ------------------------------------------------------
+
+8.What is the difference between Server Components and Client Components?
+Server Components execute on the server. Client Components execute 
+in the browser and
+ support interactivity such as state, event handlers and effects.
+
+----------------------------------------------------------------
+9.What is the use of "use client"?
+"use client" is a directive used to identify a Client Component. 
+It enables client-side features like useState, useEffect and event
+ handlers.
+
+Thanglish:
+
+Next.js-la default-ah components Server Components.
+
+Namaku button click, state management, useEffect venumna 
+"use client" add pannanum.
+-------------------------------------------------------------------
+10.What is dynamic routing?
+Dynamic routing allows us to create routes using
+ dynamic values such as user IDs or product IDs.
+ app/
+ └── products/
+      └── [id]/
+           └── page.tsx
+
+------------------------------------------------------------------
+12.What is the difference between App Router and Pages Router?
+Answer: App Router uses the app directory and supports Server Components,
+ nested layouts and modern routing features.
+  Pages Router uses the pages directory and follows the older routing system.
+
+Thanglish: App Router latest approach. Pages Router old approach.
+ New projects-la mostly App Router use pannuvanga.
+ ------------------------------------------------
+ 13.Difference between SSR, SSG, ISR and CSR
+
+ SSR (Server-Side Rendering) means the webpage is generated on the server for every user request. It is useful for dynamic data like user profiles and dashboards.
+
+SSG (Static Site Generation) means the webpage is generated during build time. The generated HTML page is served to users. It is useful for blogs and documentation websites.
+
+ISR (Incremental Static Regeneration) means the webpage is generated during build time and automatically updated after a specified time interval. It is useful for e-commerce product pages and news websites.
+
+CSR (Client-Side Rendering) means the webpage is rendered in the user's browser using JavaScript. The browser fetches data from the API and displays the page. It is commonly used for dashboards and interactive applications.
+
+------------------------------------------------------------------------------------------------
+14.How do you implement authentication in Next.js?
+Answer: We can implement authentication using login APIs, sessions or JWT. We store authentication credentials securely using HTTP-only cookies and validate them on the server.
+
+Thanglish: User login pannumbothu backend credentials verify pannum. Authentication token or session secure-ah cookie-la store panni protected pages check pannuvom.
+
+--------------------------------------------------------------
+15.What is middleware in Next.js?
+Answer: Middleware allows us to run logic before a request is completed, such as authentication checks, redirects and request handling. In newer Next.js versions, this convention is called Proxy.
+
+Thanglish: Request page-ku pogurathukku munnadi authentication check or redirect logic execute pannalam.
+
+--------------------------------------------------------------
+16.How do you improve Next.js performance?
+1. Use Server Components where suitable.
+2. Optimize images.
+3. Use caching and revalidation.
+4. Use dynamic imports when useful.
+5. Reduce unnecessary JavaScript.
+6. Use pagination for large datasets.
+Thanglish: Unnecessary code reduce panni, image optimize panni, caching use pannina application speed improve aagum.
+
+--------------------------------------------------------------
+17.How do you handle 1 lakh records in Next.js?
+Answer: I use server-side pagination, filtering, sorting and API-based data fetching. I avoid loading all records at once.
+
+Thanglish: 1 lakh records-ah ore time-la frontend-ku load panna koodathu. Example 50 records per page load panni pagination use pannuvom. Database side-layum pagination implement pannuvom.
+
+---------------------------------------------------------------------
+18.How do you deploy a Next.js application?
+Answer: We can deploy Next.js applications using platforms like Vercel or Node.js hosting environments. We configure environment variables and build the application for production.
+
+Thanglish: Code production build panni hosting server-la deploy pannuvom. Environment variables configure panni application run pannuvom.
+
+---------------------------------------------------------
