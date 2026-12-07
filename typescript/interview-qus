@@ -290,3 +290,511 @@ console.log(admin1.manageUsers());
 18.What is closure?
 A closure is when an inner function remembers and can access variables from its outer lexical scope even after the outer function has finished execution.
 
+
+
+
+
+
+
+# TypeScript Interview Questions and Answers – 30 Important Questions
+
+## 1. TypeScript Fundamentals
+
+### 1. What is TypeScript?
+**Answer:**
+TypeScript is a programming language developed by Microsoft. It is a superset of JavaScript that adds static typing. It helps developers identify errors during development.
+
+**Thanglish:**
+TypeScript na JavaScript oda advanced version. Variable-ku enna data type varanum nu define pannalam. Coding pannumbothe type-related errors identify pannalam.
+
+### 2. What are the advantages of TypeScript?
+**Answer:**
+- Static type checking
+- Better code readability
+- Easy code maintenance
+- Supports interfaces and generics
+- Better IDE autocomplete
+- Helps identify errors during development
+
+**Thanglish:**
+TypeScript use pannina code-la errors early-ah kandupidikkalam. Large projects maintain panrathukku easy-ah irukkum.
+
+### 3. What are the basic data types in TypeScript?
+**Answer:**
+Common TypeScript data types are:
+- string
+- number
+- boolean
+- array
+- object
+- any
+- unknown
+- void
+- null
+- undefined
+- never
+
+**Example:**
+```ts
+let name: string = "Kevin";
+let age: number = 28;
+let isActive: boolean = true;
+let skills: string[] = ["React", "Node.js"];
+```
+
+### 4. What is the difference between JavaScript and TypeScript?
+**Answer:**
+JavaScript is a dynamically typed programming language. TypeScript is a statically typed superset of JavaScript. TypeScript checks types during development and compiles into JavaScript.
+
+**Thanglish:**
+JavaScript-la variable-ku type specify panna thevai illa. TypeScript-la type define pannalam. TypeScript code browser-la direct-ah run aagadhu; JavaScript-ah compile aagum.
+
+### 5. What is type inference in TypeScript?
+**Answer:**
+Type inference means TypeScript automatically identifies the data type based on the assigned value.
+
+**Example:**
+```ts
+let name = "Kevin";
+let age = 28;
+```
+Here, TypeScript automatically understands that `name` is a string and `age` is a number.
+
+**Thanglish:**
+Namma type specify pannalana kooda assigned value base panni TypeScript type-ah automatically identify pannum.
+
+### 6. What is the difference between let, const, and var?
+**Answer:**
+- `var`: Function-scoped and can be redeclared.
+- `let`: Block-scoped and can be reassigned.
+- `const`: Block-scoped and cannot be reassigned.
+
+**Example:**
+```ts
+var a = 10;
+let b = 20;
+const c = 30;
+
+b = 25; // Allowed
+// c = 40; // Error
+```
+
+### 7. What is the any type?
+**Answer:**
+The `any` type allows a variable to store any kind of value. It disables TypeScript type checking for that variable.
+
+**Example:**
+```ts
+let data: any = "Hello";
+data = 100;
+data = true;
+```
+
+**Thanglish:**
+Any use pannina entha value venalum assign pannalam. Aana type safety reduce aagum.
+
+### 8. What is the difference between any and unknown?
+**Answer:**
+Both can store any type of value. However, `unknown` is safer because we must check the type before performing operations.
+
+**Example:**
+```ts
+let value: unknown = "Hello";
+
+if (typeof value === "string") {
+  console.log(value.toUpperCase());
+}
+```
+
+**Thanglish:**
+Any-la direct-ah operation pannalam. Unknown-la operation panna munnadi type check pannanum.
+
+### 9. What is the difference between interface and type?
+**Answer:**
+Both are used to define the structure of data.
+
+- `interface` is commonly used to define object structures and can be extended or merged.
+- `type` can define objects, unions, intersections, primitives, and more.
+
+**Example:**
+```ts
+interface User {
+  name: string;
+  age: number;
+}
+
+type Product = {
+  id: number;
+  name: string;
+};
+```
+
+### 10. How do you define an array in TypeScript?
+**Answer:**
+We can define an array using `type[]` or `Array<type>`.
+
+**Example:**
+```ts
+let names: string[] = ["Kevin", "John"];
+let numbers: Array<number> = [10, 20, 30];
+```
+
+## 2. Intermediate TypeScript Concepts
+
+### 11. What is a union type?
+**Answer:**
+A union type allows a variable to store more than one specified data type. We use the `|` symbol.
+
+**Example:**
+```ts
+let id: string | number;
+
+id = 101;
+id = "USER101";
+```
+
+**Thanglish:**
+Oru variable-ku multiple types allow panna union use pannuvom.
+
+### 12. What is an intersection type?
+**Answer:**
+An intersection type combines multiple types into one type. We use the `&` symbol.
+
+**Example:**
+```ts
+type Person = {
+  name: string;
+};
+
+type Employee = {
+  salary: number;
+};
+
+type EmployeeDetails = Person & Employee;
+
+const employee: EmployeeDetails = {
+  name: "Kevin",
+  salary: 50000
+};
+```
+
+### 13. What is an optional property?
+**Answer:**
+An optional property is a property that is not required when creating an object. We use the `?` symbol.
+
+**Example:**
+```ts
+interface User {
+  name: string;
+  age?: number;
+}
+
+const user: User = {
+  name: "Kevin"
+};
+```
+
+### 14. What is the readonly property?
+**Answer:**
+The `readonly` keyword prevents a property from being reassigned after its initial value is assigned.
+
+**Example:**
+```ts
+interface User {
+  readonly id: number;
+  name: string;
+}
+
+const user: User = {
+  id: 101,
+  name: "Kevin"
+};
+
+// user.id = 102; // Error
+```
+
+### 15. What is an enum in TypeScript?
+**Answer:**
+An enum is used to define a set of named constant values.
+
+**Example:**
+```ts
+enum Status {
+  Pending,
+  Approved,
+  Rejected
+}
+
+let orderStatus: Status = Status.Approved;
+```
+
+**Thanglish:**
+Fixed values irukkumbothu enum use pannalam. Example: Pending, Approved, Rejected.
+
+### 16. What is a tuple?
+**Answer:**
+A tuple is an array with a fixed number of elements and specific types in a particular order.
+
+**Example:**
+```ts
+let user: [string, number];
+
+user = ["Kevin", 28];
+```
+
+### 17. What is type assertion?
+**Answer:**
+Type assertion tells TypeScript to treat a value as a specific type. It does not change the actual runtime value.
+
+**Example:**
+```ts
+let value: unknown = "Hello";
+
+let result = (value as string).toUpperCase();
+```
+
+### 18. What is the never type?
+**Answer:**
+The `never` type represents values that never occur. It is commonly used for functions that always throw an error or never finish.
+
+**Example:**
+```ts
+function throwError(message: string): never {
+  throw new Error(message);
+}
+```
+
+### 19. What is the void type?
+**Answer:**
+The `void` type is used for functions that do not return a meaningful value.
+
+**Example:**
+```ts
+function greet(): void {
+  console.log("Hello");
+}
+```
+
+### 20. What are generics in TypeScript?
+**Answer:**
+Generics allow us to create reusable components, functions, and classes that work with different data types while maintaining type safety.
+
+**Example:**
+```ts
+function getData<T>(data: T): T {
+  return data;
+}
+
+getData<string>("Hello");
+getData<number>(100);
+```
+
+**Thanglish:**
+Different data types-ku separate function create panna thevai illa. Generic use panni reusable function create pannalam.
+
+## 3. React with TypeScript
+
+### 21. How do you define props in React TypeScript?
+**Answer:**
+We use an interface or type to define the structure and data types of props.
+
+**Example:**
+```tsx
+interface UserProps {
+  name: string;
+  age: number;
+}
+
+function User({ name, age }: UserProps) {
+  return <h2>{name} - {age}</h2>;
+}
+```
+
+### 22. How do you use useState in React TypeScript?
+**Answer:**
+We can specify the state type using a generic type with `useState`.
+
+**Example:**
+```tsx
+const [count, setCount] = useState<number>(0);
+
+const [name, setName] = useState<string>("Kevin");
+```
+
+### 23. How do you define event types in React TypeScript?
+**Answer:**
+We can use React event types such as `React.ChangeEvent` and `React.FormEvent`.
+
+**Example:**
+```tsx
+const handleChange = (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  console.log(e.target.value);
+};
+
+const handleSubmit = (
+  e: React.FormEvent<HTMLFormElement>
+) => {
+  e.preventDefault();
+};
+```
+
+### 24. What is the difference between React.FC and a normal function component?
+**Answer:**
+`React.FC` is a React type used to define a function component. A normal function component can use explicitly typed props without React.FC.
+
+**Example:**
+```tsx
+interface Props {
+  name: string;
+}
+
+const User: React.FC<Props> = ({ name }) => {
+  return <h2>{name}</h2>;
+};
+```
+
+A normal function:
+```tsx
+function User({ name }: Props) {
+  return <h2>{name}</h2>;
+}
+```
+
+Both approaches are valid. Many developers prefer normal function components.
+
+### 25. How do you define an API response type in TypeScript?
+**Answer:**
+We can create an interface or type to define the expected API response structure.
+
+**Example:**
+```ts
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const response = await fetch("/api/users");
+const users: User[] = await response.json();
+```
+
+Note: This provides compile-time typing. It does not validate the actual API response at runtime.
+
+### 26. What is useRef in React TypeScript?
+**Answer:**
+`useRef` is used to store a mutable value or access a DOM element without causing a component re-render.
+
+**Example:**
+```tsx
+const inputRef = useRef<HTMLInputElement>(null);
+
+const handleClick = () => {
+  inputRef.current?.focus();
+};
+
+return (
+  <>
+    <input ref={inputRef} />
+    <button onClick={handleClick}>Focus</button>
+  </>
+);
+```
+
+### 27. What is the difference between props and state?
+**Answer:**
+- Props are passed from a parent component to a child component.
+- State is managed inside a component.
+- Props are read-only.
+- State can be updated using its setter function.
+
+**Thanglish:**
+Props parent component-la irunthu child-ku data pass pannuvom. State component-oda own data; update panna mudiyum.
+
+### 28. What are utility types in TypeScript?
+**Answer:**
+Utility types help us transform existing types without writing new interfaces from scratch.
+
+Common utility types:
+- `Partial<T>`: Makes all properties optional.
+- `Required<T>`: Makes all properties required.
+- `Pick<T, K>`: Selects specific properties.
+- `Omit<T, K>`: Removes specific properties.
+- `Readonly<T>`: Makes all properties readonly.
+
+**Example:**
+```ts
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+type UpdateUser = Partial<User>;
+
+type UserName = Pick<User, "name">;
+
+type UserWithoutEmail = Omit<User, "email">;
+```
+
+### 29. What is type narrowing?
+**Answer:**
+Type narrowing means reducing a variable's possible types using checks such as `typeof`, `instanceof`, or property checks.
+
+**Example:**
+```ts
+function printValue(value: string | number) {
+  if (typeof value === "string") {
+    console.log(value.toUpperCase());
+  } else {
+    console.log(value.toFixed(2));
+  }
+}
+```
+
+### 30. What is dependency injection in NestJS?
+**Answer:**
+Dependency injection is a design pattern where a class receives its required dependencies from an external source instead of creating them directly.
+
+**Example:**
+```ts
+@Injectable()
+export class UsersService {
+  getUsers() {
+    return ["Kevin", "John"];
+  }
+}
+
+@Controller("users")
+export class UsersController {
+  constructor(private usersService: UsersService) {}
+
+  @Get()
+  getUsers() {
+    return this.usersService.getUsers();
+  }
+}
+```
+
+**Thanglish:**
+Controller-kulla service object manual-ah create panna vendam. NestJS constructor moolama service-ah inject pannidum. Idhu dependency injection.
+
+---
+
+## 4. TypeScript Coding Interview Practice
+
+Practice these questions:
+
+1. Create a function to reverse a string.
+2. Find the largest number in an array.
+3. Remove duplicate values from an array.
+4. Find even and odd numbers.
+5. Create an interface for Employee.
+6. Create a function using union types.
+7. Create a generic function to return a value.
+8. Use Partial to update a User object.
+9. Create a typed React form using useState.
+10. Fetch API data and display it using typed state.
+
+**Interview preparation tip:** First understand questions 1–20 clearly. Then practice React TypeScript questions 21–29 and NestJS dependency injection in question 30.
