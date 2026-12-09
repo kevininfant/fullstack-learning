@@ -1,0 +1,11 @@
+1. Web Security
+2. Write a React component (User List / Counter App).
+3. API Integration – API calls in React.
+4. Debouncing and Throttling.
+5. Authentication and Authorization.
+6. Explain your project – Automall.
+7. JavaScript Event Loop with a diagram.
+8. React Component Unmounting.
+9. useLayoutEffect.
+10. State Management.
+12.crud opration in React
